@@ -1,0 +1,420 @@
+{
+ "rules": {
+  "scores": {
+   "hill": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 20000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "fly": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 2000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "slice": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 2000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "lily": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 5000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "goal": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 1000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "tower": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 2000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "puzzle": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 50000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "merge": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 4000000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "melody": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 500 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "ttt": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 1000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "tug": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 60 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "sky": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 20000 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "bones": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 300 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "walk": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 300 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "cups": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 200 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "memo": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 999 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   },
+   "gesamt": {
+    ".read": true,
+    ".indexOn": [
+     "s"
+    ],
+    "$id": {
+     ".write": "newData.parent().parent().parent().child('keys/'+$id+'/t').val() === now && (!newData.exists() || !data.exists() || newData.child('s').val() >= data.child('s').val())",
+     ".validate": "newData.hasChildren(['n','s','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14 && newData.child('s').isNumber() && newData.child('s').val() > 0 && newData.child('s').val() <= 4800 && newData.child('t').val() === now",
+     "n": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     },
+     "t": {
+      ".validate": true
+     },
+     "$x": {
+      ".validate": false
+     }
+    }
+   }
+  },
+  "players": {
+   "$id": {
+    ".read": true,
+    ".write": "newData.parent().parent().child('keys/'+$id+'/t').val() === now",
+    ".validate": "newData.hasChildren(['n','d','l','c','t']) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 14",
+    "n": {
+     ".validate": true
+    },
+    "d": {
+     ".validate": "newData.isString() && newData.val().length <= 14"
+    },
+    "l": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() < 1000"
+    },
+    "c": {
+     ".validate": "newData.isString() && newData.val().length <= 500"
+    },
+    "t": {
+     ".validate": "newData.val() === now"
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  },
+  "keys": {
+   "$id": {
+    ".write": "newData.exists() && (!data.exists() || data.child('k').val() === newData.child('k').val())",
+    ".validate": "newData.hasChildren(['k','t']) && newData.child('k').isString() && newData.child('k').val().length === 32 && newData.child('t').val() === now && $id.length === 16",
+    "k": {
+     ".validate": true
+    },
+    "t": {
+     ".validate": true
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  }
+ }
+}
