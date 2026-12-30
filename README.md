@@ -30,6 +30,7 @@ Gespeichert werden Benutzername, Punkte, Hundename, Freundschaftsstufe und das A
 | --- | --- |
 | `index.html` | das ganze Spiel, ohne Abhängigkeiten |
 | `leaderboard.js` | Adresse der Datenbank |
+| `CHANGELOG.md` | was sich in jeder Version geändert hat |
 | `firebase-regeln.json` | Sicherheitsregeln für die Datenbank |
 | `sw.js`, `manifest.webmanifest` | Offline-Modus und App-Symbol |
 | `*.woff2` | Mochiy Pop One und M PLUS Rounded 1c, beide SIL Open Font License 1.1 |

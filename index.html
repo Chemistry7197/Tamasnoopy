@@ -209,6 +209,20 @@ button.rank:hover{background:#ecdcc2}
 #whoForm label{font-weight:800}
 #visitDog{display:block;width:100%;max-width:330px;margin:0 auto 12px;border-radius:18px;background:#f3e8d6}
 #visitText{text-align:center;font-weight:800}
+#more{position:relative}
+#newDot{position:absolute;right:-4px;top:-4px;width:15px;height:15px;border-radius:50%;background:var(--velour);border:3px solid var(--milk)}
+#newsOpen{width:100%;background:#f3e8d6;border-radius:12px;padding:12px;font-weight:800;margin-bottom:8px}
+#newsNew{background:var(--velour);border-radius:8px;padding:2px 8px;margin-left:6px;font-size:13px}
+#newsList details{border-top:1.5px solid #eadcc6}
+#newsList summary{display:flex;align-items:baseline;gap:10px;padding:13px 2px;cursor:pointer;list-style:none}
+#newsList summary::-webkit-details-marker{display:none}
+#newsList summary::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);align-self:center;margin-left:2px}
+#newsList details[open] summary::after{transform:rotate(-135deg)}
+#newsList summary b{flex:1;font-weight:800;line-height:1.25}
+#newsList summary small{flex:none;font-size:13.5px;color:#6b554a}
+#newsList h3{margin:4px 0 4px}
+#newsList ul{margin:0 0 14px;padding-left:20px}
+#newsList li{margin:3px 0;line-height:1.35}
 .line.wide{grid-template-columns:1fr auto}
 #photoImg{display:block;width:100%;max-height:56dvh;object-fit:contain;margin-bottom:14px}
 .main{width:100%}
@@ -257,7 +271,7 @@ button.rank:hover{background:#ecdcc2}
   <button id="purse" class="tag" aria-label="Laden öffnen"><svg class="bone" viewBox="0 0 60 36" aria-hidden="true"><path d="M17 12a9 9 0 1 0-11 6 9 9 0 1 0 11 6h26a9 9 0 1 0 11-6 9 9 0 1 0-11-6z"/></svg><b id="treats"></b></button>
   <button id="cup" class="tag round" aria-label="Leaderboard öffnen"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 6 4 6M17 6h4c0 4-2 6-4 6M12 15v4M8 21h8"/></svg></button>
   <button id="snap" class="tag round" aria-label="Foto machen"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
-  <button id="more" class="tag round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></button>
+  <button id="more" class="tag round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg><i id="newDot" hidden></i></button>
 </header>
 
 <div id="bubble" role="status"></div>
@@ -290,6 +304,7 @@ button.rank:hover{background:#ecdcc2}
 <dialog id="visit"><header><h2 id="visitName"></h2><button class="x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><canvas id="visitDog" width="600" height="640"></canvas><p id="visitText" role="status"></p></dialog>
 <dialog id="memo"><header><h2>Memory</h2><button class="x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><p id="memoText" role="status"></p><div id="cards"></div></dialog>
 <dialog id="photo"><header><h2>Dein Foto</h2><button class="x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><img id="photoImg" alt="Foto von deinem Hund"><button class="main" id="photoSave">Foto speichern</button></dialog>
+<dialog id="news"><header><h2>Was ist neu?</h2><button class="x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="newsList"></div></dialog>
 <dialog id="settings"><header><h2>Einstellungen</h2><button class="x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="line"><label for="sound">Ton</label><input type="checkbox" id="sound"></div>
   <div class="line"><label for="reuser">Du</label><input id="reuser" maxlength="14" autocomplete="off"></div>
@@ -304,6 +319,7 @@ button.rank:hover{background:#ecdcc2}
   <textarea id="code" rows="3" spellcheck="false" aria-label="Code für den Umzug"></textarea>
   <div class="pair"><button id="codeCopy">Code kopieren</button><button id="codeLoad">Code einlösen</button></div>
   <p id="codeMsg" role="status"></p>
+  <button id="newsOpen">Was ist neu? <b id="newsNew" hidden>Neu</b></button>
   <button id="reset" class="danger">Neu anfangen</button>
 </dialog>
 <dialog id="sure"><h2>Wirklich neu anfangen?</h2><p>Alter, Freundschaft, Leckerli und alles Gekaufte werden gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="pair"><button data-close>Behalten</button><button id="wipe" class="danger">Alles löschen</button></div></dialog>
@@ -1495,7 +1511,34 @@ async function visit(id, name) {
   $("visitText").textContent = `${v.dog}, Freundschaft Stufe ${v.level}, ${v.gold} von ${Object.keys(GAMES).length} Goldmedaillen.`; if (id) { track("visit"); bark(1); }
 }
 
-/* ==================== 24. Einstellungen: hier kannst du die Balance ändern ==================== */
+/* ==================== 24. Was ist neu ==================== */
+/* Neueste Version zuerst. Oben eine neue einfügen, dann erscheint im Spiel ein Punkt an den Einstellungen. */
+const CHANGES = [
+  { v: "4.0", date: "2026-12-30", title: "Leaderboard und Spielzimmer", list: [
+    ["Neu", ["Leaderboard mit Benutzernamen, für jedes Spiel und für alle zusammen", "Andere Spieler besuchen und ihren Hund ansehen", "Zehn neue Spiele: Hügelfahrt, Superflug, Snack-Schnitt, Seerosen, Elfmeter, Kissenturm, Leckerli-Puzzle, 2048, Melodie und Tic-Tac-Wuff", "Bronze, Silber und Gold in allen 16 Spielen", "Labor mit 15 Zaubertränken und Untersuchung bei Doktor Dino", "Spielzimmer mit Pokalregal und Disco", "Pullis, neue Hüte, Augenfarben, neue Möbel und Abzeichen", "Changelog in den Einstellungen"]],
+    ["Geändert", ["Kraulen und Sprechen füllen jetzt die Nähe, Spiele die Laune", "Nach jedem Spiel siehst du Ergebnis, Medaille und Rekord"]]
+  ] },
+  { v: "3.0", date: "2026-12-30", title: "Dino, Friseur und sechs Räume", list: [
+    ["Neu", ["Dino als Lieblingsspielzeug: quietschen, werfen, kuscheln", "Sechs Räume: Garten, Küche, Wohnzimmer, Bad, Schlafzimmer und Friseur", "Sieben Frisuren und elf Fellfarben, dazu Bürsten und Föhnen", "Kochen, aus der Hand füttern und Zähne putzen", "Gemüse pflanzen, Schätze ausbuddeln und Tiere in den Garten locken", "Tauziehen, Wolkenhüpfer und Memory", "Snoopy spricht dir nach", "Tagesaufgaben, mehr Kleidung, Möbel und Wandfarben"]],
+    ["Behoben", ["Schriften und Offline-Modus fehlten, weil beim Hochladen ein Ordner verloren ging"]]
+  ] },
+  { v: "2.0", date: "2026-12-29", title: "Snoopy mit richtigem Fell", list: [
+    ["Neu", ["Neu gezeichneter Hund mit Fell nach echten Fotos", "Zimmer über den ganzen Bildschirm, mit Tageslicht passend zur Uhrzeit", "Kraulen und Schrubben mit dem Finger, Spielzeug werfen", "Knochenregen, Becherspiel und Gassi-Lauf", "Tricks, Laden, Abzeichen und Fotos", "Offline spielen und zum Startbildschirm hinzufügen", "Spielstand per Code auf ein anderes Gerät mitnehmen"]],
+    ["Behoben", ["Der Hund war durchsichtig, weil die Datei unvollständig hochgeladen war"]]
+  ] },
+  { v: "1.0", date: "2026-12-29", title: "Tamasnoopy ist da", list: [
+    ["Neu", ["Füttern, Baden, Kraulen, Schlafen und Gassi gehen", "Ein Minispiel mit Knochen und Schokolade", "Snoopy wächst vom Welpen zum großen Hund"]]
+  ] }
+];
+const VERSION = CHANGES[0].v;
+function openNews() {
+  const box = $("newsList"); box.replaceChildren(); const el2 = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.appendChild(e); return e; };
+  CHANGES.forEach((c, i) => { const d = document.createElement("details"); d.open = i === 0; const s = el2("summary", "", d); el2("b", `${c.v} ${c.title}`, s); el2("small", new Date(c.date + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }), s); for (const [head, items] of c.list) { el2("h3", head, d); const u = el2("ul", "", d); for (const t of items) el2("li", t, u); } box.appendChild(d); });
+  S.seen = VERSION; save(); newsDot(); if ($("settings").open) $("settings").close(); show("news");
+}
+function newsDot() { const neu = !!S && S.seen !== VERSION; $("newDot").hidden = $("newsNew").hidden = !neu; $("more").setAttribute("aria-label", neu ? "Einstellungen, es gibt Neuigkeiten" : "Einstellungen"); }
+
+/* ==================== 25. Einstellungen: hier kannst du die Balance ändern ==================== */
 const LOSS = { food: 6, fun: 6, bladder: 8, clean: 2.5, energy: 4, groom: 2, love: 5, health: 1.5 };  /* Verlust pro Stunde */
 const NAP = 120;            /* Energie pro Stunde Schlaf */
 const NIGHT = [22, 7];      /* nachts schläft er von allein und verbraucht wenig */
@@ -1513,14 +1556,14 @@ const RECIPES = {
 const PARTS = { pumpkin: "Kürbis", carrot: "Karotte", rice: "Reis", chicken: "Hühnchen", oats: "Hafer\u00adflocken", banana: "Banane", egg: "Ei", apple: "Apfel", cheese: "Käse" };
 const TOXIC = { choco: "Schokolade ist giftig für Hunde!", grapes: "Trauben sind giftig für Hunde!", onion: "Zwiebeln sind giftig für Hunde!", nuts: "Macadamianüsse sind giftig für Hunde!" };
 
-/* ==================== 25. Spielstand ==================== */
+/* ==================== 26. Spielstand ==================== */
 const $ = id => document.getElementById(id);
 const KEY = "tamasnoopy-v2", OLD = "tamasnoopy-v1";
 const NEEDS = ["food", "fun", "bladder", "clean", "energy", "groom", "love", "health"];
 let S = null;
 function fresh(name) {
   const now = Date.now();
-  return { name, dino: "Dino", at: "wohn", born: now, last: now, food: 62, fun: 58, bladder: 80, clean: 88, energy: 86, groom: 70, love: 66, health: 92, user: "", me: { id: hex(8), key: hex(16) }, share: true, sent: {}, potions: {}, brewed: [], fx: null, asleep: false, lamp: true, poops: [], xp: 0, treats: 15,
+  return { name, dino: "Dino", at: "wohn", born: now, last: now, food: 62, fun: 58, bladder: 80, clean: 88, energy: 86, groom: 70, love: 66, health: 92, user: "", seen: "", me: { id: hex(8), key: hex(16) }, share: true, sent: {}, potions: {}, brewed: [], fx: null, asleep: false, lamp: true, poops: [], xp: 0, treats: 15,
     owned: [], wear: {}, room: [], walls: [], wall: {}, hair: Object.assign({}, PLAIN), pantry: {}, beds: [null, null, null], digs: [0, 0, 0], treasure: [], visit: null, guests: [],
     best: Object.fromEntries(Object.keys(GAMES).map(k => [k, 0])), tricks: {}, badges: [], count: {}, daily: null, gift: "", streak: 0, sound: true };
 }
@@ -1603,7 +1646,7 @@ function track(ev, n = 1) {
   for (const t of day.l) if (t.e === ev && !t.ok) { t.n += n; if (t.n >= taskOf(ev, t.g)[1]) { t.ok = true; const all = day.l.every(x => x.ok); S.treats += all ? 13 : 5; setTimeout(() => { toast(all ? "Alle Tagesaufgaben geschafft! 13 Leckerli." : `Aufgabe geschafft: ${taskOf(ev, t.g)[2]}. 5 Leckerli!`); chime(784, 988, 1175); paint(); }, 1500); } }
 }
 
-/* ==================== 26. Ton ==================== */
+/* ==================== 27. Ton ==================== */
 let audio = null;
 function sound(fn) { if (!S || !S.sound) return; try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); fn(audio, audio.currentTime + .01); } catch (e) {} }
 function note(a, t, f, len, vol = .08, type = "triangle", to = f) { const o = a.createOscillator(), v = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + .012); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v).connect(a.destination); o.start(t); o.stop(t + len + .02); }
@@ -1622,7 +1665,7 @@ let hum = null; /* Dauerton für Föhn und Dusche */
 function humOn(freq, vol = .07) { if (hum || !S.sound) return; sound((a, t) => { noise(a, t, .01, 900, .0001); const s2 = a.createBufferSource(), f = a.createBiquadFilter(), v = a.createGain(); s2.buffer = hiss; s2.loop = true; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = .7; v.gain.value = vol; s2.connect(f).connect(v).connect(a.destination); s2.start(); hum = s2; }); }
 function humOff() { if (hum) { try { hum.stop(); } catch (e) {} hum = null; } }
 
-/* ==================== 27. Bühne ==================== */
+/* ==================== 28. Bühne ==================== */
 const stage = $("stage"), G = stage.getContext("2d");
 let furFx = false, W = 0, H = 0, dpr = 1, K = 1, ground = 0, horizon = 0, furRes = 0, furMess = 0, park = null, garden = null;
 const rooms = {}, D = newDog();
@@ -1658,7 +1701,7 @@ const spark = (kind, x, y, o = {}) => { if (parts.length < 320) parts.push(Objec
 function headAt() { if (mode === "arcade") return { x: W / 2, y: H * .34, r: 30, b: 1 }; const b = build().size * K * (mode === "walk" ? .62 : mode === "bones" ? .68 : mode === "sky" ? .44 : 1); return { x: D.x + D.hx * D.face * b, y: D.y - D.hop + D.hy * b, r: 105 * b, b }; }
 function hearts(n) { const h = headAt(); for (let i = 0; i < n; i++) spark("heart", h.x + rand(-80, 80) * K, h.y - rand(30, 90) * K, { vx: rand(-20, 20), vy: rand(-90, -50) * K, life: rand(.9, 1.5), s: rand(.7, 1.2) * K }); }
 
-/* ==================== 28. Sprechblase und Hinweise ==================== */
+/* ==================== 29. Sprechblase und Hinweise ==================== */
 function say(t, ms = 3200) { $("bubble").textContent = t; $("bubble").classList.add("on"); sayUntil = T + ms / 1000; }
 let toastTimer = 0;
 function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove("on"), 3600); }
@@ -1689,7 +1732,7 @@ function thought() {
   }[S.at]);
 }
 
-/* ==================== 29. Was er von allein tut ==================== */
+/* ==================== 30. Was er von allein tut ==================== */
 function go(x, y, speed, then) { plan = { x, y, speed, then }; D.lid = 0; D.roll = 0; }
 function stay(pose = "sit") { D.speed = 0; setPose(D, pose); }
 let busy = false, petting = false;
@@ -1722,7 +1765,7 @@ function ready(energy = 0) {
   if (S.energy < energy) { say("Zu müde. Erst schlafen."); return false; } return true;
 }
 
-/* ==================== 30. Von Raum zu Raum ==================== */
+/* ==================== 31. Von Raum zu Raum ==================== */
 function travel(id, then) {
   if (busy || trip || mode !== "home" || id === S.at) { if (id === S.at && here() && !busy) say(thought()); closeTray(); return; }
   closeTray(); const dir = Math.sign(ORDER.indexOf(id) - ORDER.indexOf(S.at)); plan = null; petting = false; snack = null; D.carry = ""; D.dip = 0; D.roll = 0; for (const t of toys) resetToy(t);
@@ -1736,7 +1779,7 @@ function stepTrip(dt) {
 }
 function pee() { busy = true; paint(); go(W - 40 * K, ground - 40 * K, 330, async () => { D.face = 1; stay("stand"); D.tiltTo = .1; say("Moment …", 1000); await wait(1300); D.tiltTo = 0; S.bladder = 100; go(W / 2, homeY(), 300, () => { D.face = 1; stay("sit"); say("Viel besser!"); joyUntil = T + 1; gain(1); end(); }); }); }
 
-/* ==================== 31. Küche ==================== */
+/* ==================== 32. Küche ==================== */
 const FED = { trocken: ["Solide. Aber Hühnchen wäre auch gut.", "Napf ist blitzblank."], huhn: ["Hühnchen!!", "Das beste Essen der Welt!"], torte: ["Torte! Ist heute mein Geburtstag?"], eis: ["Kalt! Aber gut!"], kekse: ["Selbst gebacken? Für mich?"], eintopf: ["Das wärmt den Bauch."], knochen: ["Daran kaue ich stundenlang."] };
 const cookY = () => Math.min(ground, H - (H < 480 ? 96 : 292));
 const stock = k => S.pantry[k] || 0;
@@ -1791,7 +1834,7 @@ function pet(px) {
   petMeter = 0; hearts(1); add("fun", .6); add("love", 3); track("pet"); gain(.5); if (Math.random() < .12) say(pick(["Genau da.", "Mmmh.", "Nicht aufhören!", "Hinterm Ohr. Ja."]), 1500);
 }
 
-/* ==================== 32. Schlafzimmer ==================== */
+/* ==================== 33. Schlafzimmer ==================== */
 function sleep() {
   if (S.asleep) { S.asleep = false; D.lid = 0; stay("sit"); D.x = W / 2; D.y = homeY(); D.face = 1; say(S.energy < 50 ? "Noch fünf Minuten …" : "Ausgeschlafen!"); chime(440, 554); return end(); }
   if (!ready()) return; if (S.energy > 94) return say("Ich bin hellwach!");
@@ -1802,7 +1845,7 @@ function lullaby() { /* kleine eigene Melodie */
   for (let i = 0; i < 9; i++) setTimeout(() => spark("note", W / 2 + 200 * K + rand(-20, 20), ground - 270 * K, { vx: rand(-40, 10), vy: -46 * K, life: 2.4, s: 22 * K }), i * 650); if (!S.asleep) { say("Das ist schön.", 2500); add("fun", 4); D.lid = .5; } paint();
 }
 
-/* ==================== 33. Bad ==================== */
+/* ==================== 34. Bad ==================== */
 const BATH = { soap: ["Schön einseifen", "Einseifen"], rinse: ["Schaum abduschen", "Abduschen"], towel: ["Trockenrubbeln", "Abtrocknen"] };
 function bath() {
   if (!ready()) return; if (S.clean > 95) return say("Ich bin doch blitzsauber!"); begin();
@@ -1826,7 +1869,7 @@ function brushTeeth(n = 1) {
   if (p.n >= 50) { p.done = true; $("scrub").hidden = true; setTimeout(() => { if (play !== p) return; D.teeth = 0; const q = headAt(); for (let i = 0; i < 6; i++) spark("star", q.x + rand(-50, 50) * K, q.y + 60 * K, { life: .6, s: 13 * K }); track("teeth"); add("clean", 10); closeGame(); happy(); say(pick(["Blitzeblank!", "Schmeckt nach Hühnchen, die Zahnpasta."])); chime(988, 1319); gain(5, 1); }, 500); }
 }
 
-/* ==================== 34. Friseur ==================== */
+/* ==================== 35. Friseur ==================== */
 /* Zwei Hunde übereinander: unten der alte Look, oben der neue. Dein Finger radiert den alten weg. */
 const CELLS = []; for (let x = -105; x <= 105; x += 35) for (let y = -330; y <= -20; y += 35) if (Math.hypot(x, y + 236) < 112 || (Math.abs(x) < 78 && y > -170)) CELLS.push([x, y]);
 function salon(kind, hair, price, region) {
@@ -1857,7 +1900,7 @@ function comb(x, y, n = 1) {
   if (p.n >= 60) { p.done = true; humOff(); $("scrub").hidden = true; setTimeout(() => { if (play !== p) return; track("brush"); closeGame(); happy(); say(p.tool === "brush" ? "Ich glänze!" : "Ich bin eine Wolke!"); gain(5, 1); }, 500); }
 }
 
-/* ==================== 35. Garten ==================== */
+/* ==================== 36. Garten ==================== */
 const MOUNDS = [[-212, 18], [-150, -56], [-128, 40]], moundAt = i => ({ x: W / 2 + MOUNDS[i][0] * K, y: ground + MOUNDS[i][1] * K });
 const slotAt = i => ({ x: W / 2 + (BED_AT[0] + (i - 1) * 66) * K, y: horizon + (BED_AT[1] - 8) * K });
 const grown = b => clamp((Date.now() - b.t) / (SEEDS[b.k].min * 6e4 * (b.w ? .65 : 1)), 0, 1);
@@ -1880,7 +1923,7 @@ function tend(i) {
   save(); paint();
 }
 
-/* ==================== 36. Tricks und Nachsprechen ==================== */
+/* ==================== 37. Tricks und Nachsprechen ==================== */
 function trick(id) {
   if (!ready(10)) return; begin();
   go(W / 2, homeY(), 260, async () => {
@@ -1910,7 +1953,7 @@ async function talk() {
   };
 }
 
-/* ==================== 37. Übergänge ==================== */
+/* ==================== 38. Übergänge ==================== */
 let veil = 0, veilTo = 0;
 function fade(then) { veilTo = 1; setTimeout(() => { then(); veilTo = 0; }, 330); }
 function showHud(text, w) { $("top").hidden = $("dock").hidden = $("acts").hidden = true; closeTray(); $("hud").hidden = false; $("hudBar").parentNode.hidden = false; $("hudBar").parentNode.className = "track"; document.body.classList.add("playing"); $("hudText").textContent = text; $("hudBar").style.width = w + "%"; }
@@ -1919,7 +1962,7 @@ function closeGame() { if (rec) { const r = rec; rec = null; try { r.stop(); } c
 function goHome(then) { fade(() => { D.x = W / 2; D.y = homeY(); closeGame(); D.face = 1; then && then(); }); }
 $("quit").onclick = () => { if (play && (play.over || play.done)) return; ["walk", "sky", "arcade"].includes(mode) ? goHome() : closeGame(); };
 
-/* ==================== 38. Gassi ==================== */
+/* ==================== 39. Gassi ==================== */
 function walk() {
   if (!ready(12)) return; begin(); say("Gassi!!", 1200); bark(2); happy(.8);
   go(W / 2, ground - 40 * K, 280, () => fade(() => {
@@ -1947,7 +1990,7 @@ function stepWalk(dt) {
   $("hudBar").style.width = p.t / WALK_SECONDS * 100 + "%";
   if (p.t > WALK_SECONDS) { p.over = true; track("walk"); S.bladder = 100; add("clean", -10); add("groom", -8); say("Schön war das."); happy(); setTimeout(() => goHome(() => result("walk", p.got)), 1500); }
 }
-/* ==================== 39. Knochenregen ==================== */
+/* ==================== 40. Knochenregen ==================== */
 function bones() {
   if (!ready(12)) return; begin(); mode = "bones"; plan = null; stay("stand"); D.y = ground + 20 * K; play = { t: 0, x: D.x, items: [], score: 0, next: .4 }; showHud("0 Punkte", 100); say("Keine Schokolade, keine Trauben!", 2600);
 }
@@ -1963,7 +2006,7 @@ function stepBones(dt) {
   $("hudBar").style.width = 100 - p.t / GAME_SECONDS * 100 + "%"; if (p.t > GAME_SECONDS) finish("bones", p.score, `${p.score} Punkte`, Math.ceil(p.score / 4), 7);
 }
 function finish(id, score) { closeGame(); result(id, score); }
-/* ==================== 40. Becherspiel ==================== */
+/* ==================== 41. Becherspiel ==================== */
 function cups() { if (!ready(8)) return; begin(); go(W / 2, ground - 34 * K, 260, () => { D.face = 1; stay("sit"); mode = "cups"; play = { round: 0, at: 1, pos: [0, 1, 2], lift: [0, 0, 0], open: false, swap: null }; showHud("Runde 1", 0); $("hudBar").parentNode.hidden = true; cupRound(); }); }
 async function cupRound() {
   const p = play; p.round++; p.open = false; $("hudText").textContent = `Runde ${p.round}: gut aufpassen`; p.at = Math.floor(Math.random() * 3); p.show = true; p.up = p.at; await wait(1000); p.up = -1; await wait(450); p.show = false; const speed = Math.max(150, 470 - p.round * 42);
@@ -1976,7 +2019,7 @@ async function pickCup(slot) {
   sound((a, t) => note(a, t, 260, .3, .08, "triangle", 150)); await wait(650); if (play !== p) return; p.up = p.at; say("Da war’s doch!", 1500); await wait(1300); if (play === p) finish("cups", p.round - 1, p.round === 2 ? "1 Runde" : `${p.round - 1} Runden`, (p.round - 1) * 2, 2 + p.round);
 }
 const cupX = slot => W / 2 + (slot - 1) * Math.min(135 * K, W * .3), cupY = () => ground + 62 * K;
-/* ==================== 41. Tauziehen ==================== */
+/* ==================== 42. Tauziehen ==================== */
 function tug() { if (!ready(10)) return; begin(); go(W / 2 + 90 * K, homeY(), 260, () => { D.face = -1; stay("stand"); mode = "tug"; play = { t: 0, score: 0, pull: 0, hold: null, zone: .5 }; showHud("0 Punkte", 0); $("hudBar").parentNode.classList.add("zone"); say("Grrr! Zieh, aber bleib im grünen Feld!", 3200); }); }
 const mouthAt = () => { const h = headAt(); return { x: h.x - 14 * K, y: h.y + 74 * h.b }; };
 function stepTug(dt) {
@@ -1986,7 +2029,7 @@ function stepTug(dt) {
   if (p.hold || p.key > 0) { p.t += dt; if (good) { p.score += dt * 1.4; if (Math.random() < dt * 5) spark("star", (m.x + (p.hold ? p.hold.x : m.x - 150 * K)) / 2, m.y, { life: .4, s: 12 * K }); if (Math.random() < dt * 2) sound((a, t) => note(a, t, 95, .22, .05, "sawtooth", 80)); } $("hudText").textContent = `${Math.floor(p.score)} Punkte, noch ${Math.max(0, Math.ceil(TUG_SECONDS - p.t))} s`; }
   if (p.t > TUG_SECONDS) { const s = Math.floor(p.score); squeak(); finish("tug", s); }
 }
-/* ==================== 42. Wolkenhüpfer ==================== */
+/* ==================== 43. Wolkenhüpfer ==================== */
 function sky() {
   if (!ready(12)) return; begin(); fade(() => { mode = "sky"; stay("stand"); D.x = W / 2; [D.hx, D.hy] = HEAD_AT.stand; play = { h: 0, v: 760, cam: 0, best: 0, got: 0, x: W / 2, clouds: [], top: 0, bones: [] }; for (let i = 0; i < 12; i++) cloud(); play.clouds[0].x = W / 2; play.clouds[0].w = 150; showHud("Lenk ihn von Wolke zu Wolke", 0); $("hudBar").parentNode.hidden = true; });
 }
@@ -1998,7 +2041,7 @@ function stepSky(dt) {
   if (p.h < p.cam - 130) { p.over = true; whine(); setTimeout(() => goHome(() => result("sky", m)), 300); }
 }
 const skyY = h => H - 60 * K - (h - play.cam) * K;
-/* ==================== 43. Memory ==================== */
+/* ==================== 44. Memory ==================== */
 function memory() {
   closeTray(); const kinds = ["dino", "bone", "ball", "carrot", "chicken", "ice", "cake", "schlange", "apple", "melon"].sort(() => Math.random() - .5).slice(0, 6), deck = [...kinds, ...kinds].sort(() => Math.random() - .5), box = $("cards"); let open = [], tries = 0, found = 0, lock = false; box.replaceChildren(); $("memoText").textContent = "Finde alle sechs Paare.";
   deck.forEach((k, i) => { const b = document.createElement("button"), c = sheet(120, 120), g = c.getContext("2d"); g.translate(60, 60); drawItem(g, k, 0, 0, k === "dino" ? 2 : 1.55); b.append(c); b.setAttribute("aria-label", `Karte ${i + 1}, verdeckt`); b.onclick = async () => {
@@ -2008,7 +2051,7 @@ function memory() {
   }; box.appendChild(b); }); show("memo");
 }
 
-/* ==================== 44. Eingabe ==================== */
+/* ==================== 45. Eingabe ==================== */
 const keys = {}; let ptr = { x: 0, y: 0, down: false, seen: -9, path: [] }, swipe = null, drag = null;
 const mine = () => toys.filter(t => t.room === S.at && D.carry !== t.kind);
 const onDog = (x, y) => { if (!here()) return false; const h = headAt(); return Math.hypot(x - h.x, y - h.y) < h.r * 1.15 || (Math.abs(x - D.x) < 95 * h.b && y > D.y - 190 * h.b && y < D.y + 14); };
@@ -2088,7 +2131,7 @@ function fetchToy(t, floor, dt) {
 }
 function throwForMe() { if (!ready(8)) return; const t = mine()[0]; if (!t) return; t.x = toyHome(t).x; t.y = ground - 150 * K; t.vx = (t.kind === "dino" ? 1 : -1) * rand(420, 760) * K; t.vy = -520 * K; t.vr = 6; t.thrown = true; t.wait = 0; plan = null; bark(1); }
 
-/* ==================== 45. Jedes Bild ==================== */
+/* ==================== 46. Jedes Bild ==================== */
 const poopAt = p => ({ x: lerp(W / 2 - 110 * K, W / 2 + 110 * K, p.x), y: ground + 44 * K });
 let lastFrame = 0;
 function frame(now) { const dt = Math.min(.05, (now - lastFrame) / 1000 || .016); lastFrame = now; T += dt; update(dt); draw(); placeBubble(); requestAnimationFrame(frame); }
@@ -2255,7 +2298,7 @@ function drawTool() {
   });
 }
 
-/* ==================== 46. Leisten und Fenster ==================== */
+/* ==================== 47. Leisten und Fenster ==================== */
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICON = {
   garten: '<path d="M12 21v-8M12 15c-8 0-8-11 0-12 8 1 8 12 0 12zM5 21h14"/>', kueche: '<path d="M4 12h16l-2 7H6zM7 12c0-6 10-6 10 0"/>', wohn: '<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>', bad: '<path d="M3 13h18c0 8-18 8-18 0zM6 13V6a2.200 2.200 0 0 1 4.400 0M8 19l-1 2M16 19l1 2"/>', schlaf: '<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>', salon: '<path d="M20 4L8.500 15.500M20 20L8.500 8.500"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',
@@ -2369,20 +2412,21 @@ $("photoSave").onclick = () => shot.toBlob(async b => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }, "image/jpeg", .92);
 
-/* ==================== 47. Start ==================== */
+/* ==================== 48. Start ==================== */
 function dailyGift() { /* ein verpasster Tag unterbricht die Serie nicht */
   const day = n => new Date(Date.now() - n * 864e5).toDateString(); if (S.gift === day(0)) return; S.streak = S.gift === day(1) || S.gift === day(2) ? S.streak + 1 : 1; S.gift = day(0); const n = 4 + Math.min(8, S.streak); S.treats += n;
   setTimeout(() => { toast(S.streak > 1 ? `Tag ${S.streak} eurer Serie: ${n} Leckerli für euch.` : `Tagesgeschenk: ${n} Leckerli.`); chime(784, 988); paint(); save(); }, 1800);
 }
 function enter(first) {
   mode = "home"; busy = false; $("intro").hidden = true; $("top").hidden = $("dock").hidden = $("acts").hidden = false; idle = 5; regrow(); for (const k in rooms) delete rooms[k]; place(); if (S.at === "salon" && !S.asleep) D.y = homeY();
-  if (first) { happy(2); bark(2); say(`Ich bin ${S.name}. Und das ist ${S.dino}!`, 4200); S.gift = new Date().toDateString(); S.streak = 1; } else dailyGift(); paint(); save(); if (!S.user) show("whoami"); else sync();
+  if (first) { happy(2); bark(2); say(`Ich bin ${S.name}. Und das ist ${S.dino}!`, 4200); S.gift = new Date().toDateString(); S.streak = 1; } else dailyGift(); paint(); save(); newsDot(); if (!S.user) show("whoami"); else sync();
 }
-$("adopt").onsubmit = e => { e.preventDefault(); const u = cleanUser($("user").value); if (u.length < 2) { $("user").focus(); return; } S = fresh($("name").value.trim() || "Snoopy"); S.user = u; $("name").blur(); $("user").blur(); enter(true); };
+$("adopt").onsubmit = e => { e.preventDefault(); const u = cleanUser($("user").value); if (u.length < 2) { $("user").focus(); return; } S = fresh($("name").value.trim() || "Snoopy"); S.user = u; S.seen = VERSION; /* wer neu ist, braucht keinen Hinweis */ $("name").blur(); $("user").blur(); enter(true); };
 $("whoForm").onsubmit = e => { e.preventDefault(); const u = cleanUser($("user2").value); if (u.length < 2) return $("user2").focus(); S.user = u; $("whoami").close(); save(); toast(`Willkommen, ${u}!`); sync(); };
 $("whoami").addEventListener("cancel", e => e.preventDefault()); /* der Benutzername ist Pflicht */
 $("cup").onclick = () => { if (!busy && !trip) openBoard(); }; $("boardPick").onchange = e => { boardGame = e.target.value; fillBoard(); };
 addEventListener("online", () => sync());
+$("newsOpen").onclick = openNews;
 let resizing = 0;
 addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => { if (innerWidth === W && innerHeight === H) return; if (mode !== "home" && mode !== "intro") closeGame(); trip = null; busy = false; closeTray(); resize(); paint(); }, 120); });
 document.addEventListener("visibilitychange", () => { if (!S) return; if (document.hidden) { humOff(); save(); } else { advance(); paint(); if (mode === "home") dailyGift(); } });
