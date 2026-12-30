@@ -1,6 +1,6 @@
 /* Macht das Spiel offline spielbar. Mit Internet kommt immer die neueste Version. */
-const CACHE = "tamasnoopy-3";
-const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "mochiy-pop-one.woff2", "rounded-500.woff2", "rounded-800.woff2"];
+const CACHE = "tamasnoopy-4";
+const FILES = ["./", "leaderboard.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "mochiy-pop-one.woff2", "rounded-500.woff2", "rounded-800.woff2"];
 
 /* Fehlt eine Datei, läuft der Rest trotzdem offline */
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f))))); });
