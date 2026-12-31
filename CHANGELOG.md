@@ -2,6 +2,37 @@
 
 Alle wichtigen Änderungen an [Tamasnoopy](https://chemistry7197.github.io/Tamasnoopy/), die neueste Version zuerst. Im Spiel stehen sie in den Einstellungen unter „Was ist neu?“.
 
+## 5.0: Freunde, Reisen und 37 Spiele
+
+31.12.2026
+
+### Neu
+
+- Freunde: mit Code, Link oder QR-Code einladen, Päckchen und Grüße schicken, Post bekommen
+- Neuer Raum Flughafen: Ticket kaufen, Abschnitt abreißen und mit Zug, Flugzeug, Ballon oder Rakete losreisen, zu Fuß geht es gratis
+- Besuche bei Freunden: ihr Zuhause ansehen, Ballwechsel spielen, Geschenke mitbringen und ins Gästebuch schreiben
+- Drei Nachbarn, die immer da sind: Frieda, Bruno und Luna
+- Fünf Urlaubsorte mit 15 Andenken, dazu ein Reisepass mit Stempeln
+- 21 neue Spiele, zum Beispiel Schlittenfahrt, Straßenhüpfer, Minigolf, Airhockey, Kullerobst, Tanzparty, Sudoku und Wortwuff
+- Spiel des Tages mit doppelten Leckerli
+- Leaderboard für diese Woche und nur mit Freunden
+- Musik, dazu Regler für Musik und Töne
+- Statistik, Tagesgeschenke über sieben Tage und neue Abzeichen
+- Umzug auf ein anderes Gerät mit kurzem Code
+
+### Geändert
+
+- Jedes Spiel erklärt sich beim ersten Mal und lässt sich pausieren
+- Neues Startbild, neue Fenster, neue Ergebnisanzeige, Feiern bei Stufen und Abzeichen
+- Alle Fenster passen jetzt auch aufs Handy im Querformat
+- Leaderboard und Freunde laufen über Supabase statt Firebase
+- Memory heißt jetzt Paare finden
+
+### Behoben
+
+- Beim Drehen des Handys geht der Punktestand nicht mehr verloren
+- Bei einem Fehler friert das Spiel nicht mehr ein
+
 ## 4.0: Leaderboard und Spielzimmer
 
 30.12.2026

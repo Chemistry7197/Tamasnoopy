@@ -2,40 +2,61 @@
 
 Ein kleiner weißer Hund und sein Dino, die im Browser wohnen: https://chemistry7197.github.io/Tamasnoopy/
 
-- **Acht Räume:** Garten, Küche, Wohnzimmer, Bad, Schlafzimmer, Friseur, Labor, Spielzimmer
-- **16 Spiele** mit Medaillen: Hügelfahrt, Superflug, Snack-Schnitt, Seerosen, Elfmeter, Kissenturm, Leckerli-Puzzle, 2048, Melodie, Tic-Tac-Wuff, Tauziehen, Wolkenhüpfer, Knochenregen, Gassi-Lauf, Becherspiel, Memory
-- **Leaderboard** mit Benutzernamen, für jedes Spiel und für alle zusammen
-- **Labor:** 15 Zaubertränke mischen, Untersuchung bei Doktor Dino
-- **Friseur, Kleidung, Kochen, Garten, Tricks, Nachsprechen, Tanzen**
+![Vorschau](vorschau.jpg)
+
+- **Neun Räume:** Garten, Küche, Wohnzimmer, Bad, Schlafzimmer, Friseur, Labor, Spielzimmer und Flughafen
+- **Freunde:** mit Code, Link oder QR-Code einladen, Päckchen und Grüße schicken, gegenseitig besuchen
+- **Reisen:** Ticket kaufen, mit Zug, Flugzeug, Ballon oder Rakete losfliegen, Stempel und Andenken sammeln
+- **37 Spiele** mit Medaillen, Spiel des Tages und Leaderboard (für immer, diese Woche, nur Freunde)
+- **Friseur, Kleidung, Kochen, Garten, Labor, Tricks, Nachsprechen, Tanzen**
 - Läuft offline und lässt sich auf dem Handy zum Startbildschirm hinzufügen
 
-## Leaderboard mit dem Internet verbinden
+## Mit dem Internet verbinden (Supabase)
 
-GitHub Pages kann keine Punkte speichern. Dafür braucht es einmalig eine kostenlose Datenbank von Google (Firebase, Tarif „Spark“, ohne Zahlungsdaten).
+GitHub Pages kann nichts speichern. Leaderboard, Freunde und Besuche brauchen deshalb einmalig eine kostenlose Datenbank bei Supabase. Ohne sie läuft das Spiel trotzdem, dann mit den Nachbarn und den Gartentieren.
 
-1. Auf https://console.firebase.google.com ein Projekt anlegen. Google Analytics kann aus bleiben.
-2. **Datenbanken und Speicher** → **Realtime Database** → **Datenbank erstellen**. Als Standort Belgien (`europe-west1`) wählen, dann **Sperrmodus**.
-3. Im Reiter **Regeln** alles löschen, den Inhalt von `firebase-regeln.json` einfügen und veröffentlichen.
-4. Im Reiter **Daten** die Adresse kopieren (`https://….firebasedatabase.app`) und in `leaderboard.js` zwischen die Anführungszeichen setzen.
+1. Auf https://supabase.com anmelden und ein neues Projekt anlegen. Als Region passt **Central EU (Frankfurt)**.
+2. Links **SQL Editor** öffnen, den ganzen Inhalt von `supabase.sql` einfügen und **Run** drücken. Fragt Supabase wegen möglicher Änderungen nach, bestätigen.
+3. Oben auf **Connect** klicken. Dort stehen die Projekt-URL und der **Publishable key**.
+4. Beides in `online.js` zwischen die Anführungszeichen setzen und hochladen.
 
-**Wichtig bei späteren Updates:** `leaderboard.js` nicht mit einer leeren Fassung überschreiben.
+**Wichtig:** In `online.js` gehört nur der Publishable key. Der darf öffentlich sein. Den Secret key niemals eintragen.
 
-Die Regeln sorgen dafür, dass niemand fremde Einträge ändern oder löschen kann und unmögliche Punktzahlen abgelehnt werden. Weil das Spiel im Browser läuft, lässt sich Schummeln aber nicht ganz verhindern. Einzelne Einträge kannst du in der Firebase-Konsole unter **Daten** löschen.
+**Bei späteren Updates:** `online.js` nicht mit einer leeren Fassung überschreiben. Gibt es eine neue `supabase.sql`, führst du sie einfach noch einmal aus. Spieler und Punkte bleiben erhalten.
 
-Gespeichert werden Benutzername, Punkte, Hundename, Freundschaftsstufe und das Aussehen des Hundes. Wer in den Einstellungen „Mich im Leaderboard zeigen“ ausschaltet, löscht seine Einträge.
+**Pause:** Im kostenlosen Tarif hält Supabase ein Projekt an, wenn eine Woche lang fast niemand spielt. Dann im Dashboard auf **Resume** klicken. Das Spiel läuft in der Zeit ohne Internet-Freunde weiter und reicht Rekorde nach.
+
+### Wie es geschützt ist
+
+Die Tabellen liegen im Schema `tama`, das von außen nicht erreichbar ist. Das Spiel ruft nur die Funktionen `tama_…` auf. Jeder Spieler hat einen geheimen Schlüssel auf seinem Gerät, in der Datenbank liegt davon nur ein Fingerabdruck. So kann niemand fremde Einträge ändern. Weil das Spiel im Browser läuft, lässt sich Schummeln bei den Punkten nicht ganz verhindern, unmögliche Werte werden aber abgelehnt.
+
+Einen freien Chat gibt es absichtlich nicht, nur fertige Grüße.
+
+### Aufräumen
+
+Im SQL Editor:
+
+```sql
+-- gemeldete Spieler ansehen
+select name, count(*) from tama.reports group by name order by 2 desc;
+-- einen Spieler mit allen Einträgen löschen
+delete from tama.players where name = 'Name';
+-- ein Wort in Benutzernamen verbieten (klein geschrieben)
+insert into tama.words values ('wort');
+```
 
 ## Aufbau
 
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | das ganze Spiel, ohne Abhängigkeiten |
-| `leaderboard.js` | Adresse der Datenbank |
+| `online.js` | Adresse und Schlüssel der Datenbank |
+| `supabase.sql` | richtet die Datenbank ein |
 | `CHANGELOG.md` | was sich in jeder Version geändert hat |
-| `firebase-regeln.json` | Sicherheitsregeln für die Datenbank |
 | `sw.js`, `manifest.webmanifest` | Offline-Modus und App-Symbol |
 | `*.woff2` | Mochiy Pop One und M PLUS Rounded 1c, beide SIL Open Font License 1.1 |
 
-Die Balance (wie schnell er hungrig wird, Preise, Spieldauer) steht in `index.html` unter „Einstellungen: hier kannst du die Balance ändern“, die Medaillenziele unter „Spielesammlung“.
+Die Balance (wie schnell er hungrig wird, Preise, Spieldauer) steht in `index.html` unter „Einstellungen: hier kannst du die Balance ändern“, die Medaillenziele stehen bei den Spielen unter „Spielesammlung“ und „Neue Spiele“.
 
 Beim Hochladen von Hand die Dateien über „Add file“ → „Upload files“ hineinziehen, nicht den Text einfügen. `index.html` muss mit `</html>` enden.
 
