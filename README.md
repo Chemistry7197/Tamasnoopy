@@ -15,6 +15,8 @@ Ein kleiner weißer Hund und sein Dino, die im Browser wohnen: https://chemistry
 
 GitHub Pages kann nichts speichern. Leaderboard, Freunde und Besuche brauchen deshalb einmalig eine kostenlose Datenbank bei Supabase. Ohne sie läuft das Spiel trotzdem, dann mit den Nachbarn und den Gartentieren.
 
+**Das ist schon erledigt:** Das Supabase-Projekt heißt „Tamasnoopy“ (Frankfurt), und `online.js` ist ausgefüllt. Die Schritte brauchst du nur, falls du die Datenbank einmal neu aufsetzen willst.
+
 1. Auf https://supabase.com anmelden und ein neues Projekt anlegen. Als Region passt **Central EU (Frankfurt)**.
 2. Links **SQL Editor** öffnen, den ganzen Inhalt von `supabase.sql` einfügen und **Run** drücken. Fragt Supabase wegen möglicher Änderungen nach, bestätigen.
 3. Oben auf **Connect** klicken. Dort stehen die Projekt-URL und der **Publishable key**.

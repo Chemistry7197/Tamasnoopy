@@ -5,6 +5,6 @@
    Der Schlüssel darf öffentlich sein. Den "secret key" trag hier niemals ein.
    Solange hier nichts steht, läuft das Spiel ohne Internet-Freunde. */
 window.TAMASNOOPY_ONLINE = {
-  url: "",
-  key: ""
+  url: "https://gvylfyuiferxmfblhtnf.supabase.co",
+  key: "sb_publishable_z80CYHSPAyerzZgWc31OVw_rOGTTJwK"
 };
