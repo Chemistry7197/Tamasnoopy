@@ -2,6 +2,16 @@
 
 Alle wichtigen Änderungen an [Tamasnoopy](https://chemistry7197.github.io/Tamasnoopy/), die neueste Version zuerst. Im Spiel stehen sie in den Einstellungen unter „Was ist neu?“.
 
+## 5.1: Elf Sprachen
+
+31.12.2026
+
+### Neu
+
+- Das Spiel gibt es jetzt auch auf Polnisch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Ukrainisch und Russisch
+- Die Sprache richtet sich nach deinem Gerät. Umstellen kannst du sie in den Einstellungen und beim ersten Start
+- Wortwuff hat für jede Sprache eigene Wörter und eine passende Tastatur
+
 ## 5.0: Freunde, Reisen und 37 Spiele
 
 31.12.2026

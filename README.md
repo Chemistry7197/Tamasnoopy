@@ -9,6 +9,7 @@ Ein kleiner weißer Hund und sein Dino, die im Browser wohnen: https://chemistry
 - **Reisen:** Ticket kaufen, mit Zug, Flugzeug, Ballon oder Rakete losfliegen, Stempel und Andenken sammeln
 - **37 Spiele** mit Medaillen, Spiel des Tages und Leaderboard (für immer, diese Woche, nur Freunde)
 - **Friseur, Kleidung, Kochen, Garten, Labor, Tricks, Nachsprechen, Tanzen**
+- **Elf Sprachen:** Deutsch, Polnisch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Ukrainisch und Russisch
 - Läuft offline und lässt sich auf dem Handy zum Startbildschirm hinzufügen
 
 ## Mit dem Internet verbinden (Supabase)
@@ -47,16 +48,21 @@ delete from tama.players where name = 'Name';
 insert into tama.words values ('wort');
 ```
 
+## Sprachen
+
+Das Spiel nimmt die Sprache des Geräts, sonst Englisch. Umstellen geht in den Einstellungen und beim ersten Start. Eine Übersetzung verbesserst du in der passenden `lang-xx.js`: nur den Text rechts vom Doppelpunkt ändern. `{0}` ist ein Platzhalter, `{0#punkt|punkty|punktów}` wählt die richtige Mehrzahl. Fehlt ein Text, erscheint er auf Deutsch.
+
 ## Aufbau
 
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | das ganze Spiel, ohne Abhängigkeiten |
+| `lang-xx.js` | Übersetzungen, eine Datei je Sprache: links der deutsche Text, rechts die Übersetzung |
 | `online.js` | Adresse und Schlüssel der Datenbank |
 | `supabase.sql` | richtet die Datenbank ein |
 | `CHANGELOG.md` | was sich in jeder Version geändert hat |
 | `sw.js`, `manifest.webmanifest` | Offline-Modus und App-Symbol |
-| `*.woff2` | Mochiy Pop One und M PLUS Rounded 1c, beide SIL Open Font License 1.1 |
+| `*.woff2` | Mochiy Pop One und M PLUS Rounded 1c, beide SIL Open Font License 1.1. `mochiy-ext.woff2` enthält selbst ergänzte polnische und türkische Buchstaben |
 
 Die Balance (wie schnell er hungrig wird, Preise, Spieldauer) steht in `index.html` unter „Einstellungen: hier kannst du die Balance ändern“, die Medaillenziele stehen bei den Spielen unter „Spielesammlung“ und „Neue Spiele“.
 
