@@ -2,6 +2,28 @@
 
 Alle wichtigen Änderungen an [Tamasnoopy](https://chemistry7197.github.io/Tamasnoopy/), die neueste Version zuerst. Im Spiel stehen sie in den Einstellungen unter „Was ist neu?“.
 
+## 6.0: Zu zweit unterwegs
+
+31.12.2026
+
+### Neu
+
+- Spiele zu zweit gegen echte Spieler: Vier gewinnt, Fünf in einer Reihe, Wendeknochen, Zaunkönig, Näpfe leeren, Paare-Duell und Rekordjagd
+- Chat mit Freunden, mit Schutz vor Beschimpfungen, Links und Nummern
+- Abflughalle zum Durchlaufen: Schalter, Reisepass, Imbiss, Kontrolle und Tor, zusammen mit anderen Spielern
+- Freunde mit auf die Reise nehmen und sich am Ziel treffen
+- Fünf neue Reiseziele mit 15 Andenken: Wüste, Tokio, Tiefsee, Savanne und Zuckerland, dazu Schiff und U-Boot
+- Fell selbst schneiden mit Schere, Maschine und Wachsspray
+- Gassi auch am Strand, im Zauberwald und im Weltraum
+- Mit den angelockten Gartentieren spielen, jedes hat sein eigenes Spiel
+- Neun neue Gerichte und der Trick „Sitz“
+- Neue Abzeichen für Köche, Spürnasen, Tierfreunde und Duelle
+
+### Geändert
+
+- Im Leaderboard, bei Freunden und auf Reisen gibt es nur noch echte Spieler, keine Gartentiere und Nachbarn mehr
+- Futter ist nach frisch und selbst gekocht sortiert
+
 ## 5.1: Elf Sprachen
 
 31.12.2026

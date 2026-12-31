@@ -4,17 +4,19 @@ Ein kleiner weißer Hund und sein Dino, die im Browser wohnen: https://chemistry
 
 ![Vorschau](vorschau.jpg)
 
-- **Neun Räume:** Garten, Küche, Wohnzimmer, Bad, Schlafzimmer, Friseur, Labor, Spielzimmer und Flughafen
-- **Freunde:** mit Code, Link oder QR-Code einladen, Päckchen und Grüße schicken, gegenseitig besuchen
-- **Reisen:** Ticket kaufen, mit Zug, Flugzeug, Ballon oder Rakete losfliegen, Stempel und Andenken sammeln
+- **Neun Räume:** Garten, Küche, Wohnzimmer, Bad, Schlafzimmer, Friseur, Labor, Spielzimmer und Flughafen, dazu eine Abflughalle zum Durchlaufen
+- **Freunde:** mit Code, Link oder QR-Code einladen, Päckchen und Grüße schicken, chatten, gegenseitig besuchen
+- **Zu zweit:** Vier gewinnt, Fünf in einer Reihe, Wendeknochen, Zaunkönig, Näpfe leeren, Paare-Duell und Rekordjagd, immer gegen echte Spieler
+- **Reisen:** zehn Ziele, sieben Verkehrsmittel, Freunde mitnehmen und sich am Ziel treffen, Stempel und Andenken sammeln
 - **37 Spiele** mit Medaillen, Spiel des Tages und Leaderboard (für immer, diese Woche, nur Freunde)
-- **Friseur, Kleidung, Kochen, Garten, Labor, Tricks, Nachsprechen, Tanzen**
+- **Gassi** im Garten, am Strand, im Zauberwald und im Weltraum
+- **Friseur** mit fertigen Frisuren oder frei selbst geschnitten, **zwölf Gerichte**, Kleidung, Garten mit fünf Tieren zum Spielen, Labor, Tricks, Nachsprechen, Tanzen
 - **Elf Sprachen:** Deutsch, Polnisch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Ukrainisch und Russisch
 - Läuft offline und lässt sich auf dem Handy zum Startbildschirm hinzufügen
 
 ## Mit dem Internet verbinden (Supabase)
 
-GitHub Pages kann nichts speichern. Leaderboard, Freunde und Besuche brauchen deshalb einmalig eine kostenlose Datenbank bei Supabase. Ohne sie läuft das Spiel trotzdem, dann mit den Nachbarn und den Gartentieren.
+GitHub Pages kann nichts speichern. Leaderboard, Freunde, Chat, Spiele zu zweit und Besuche brauchen deshalb einmalig eine kostenlose Datenbank bei Supabase. Ohne sie läuft das Spiel trotzdem, dann nur für dich allein.
 
 **Das ist schon erledigt:** Das Supabase-Projekt heißt „Tamasnoopy“ (Frankfurt), und `online.js` ist ausgefüllt. Die Schritte brauchst du nur, falls du die Datenbank einmal neu aufsetzen willst.
 
@@ -33,19 +35,29 @@ GitHub Pages kann nichts speichern. Leaderboard, Freunde und Besuche brauchen de
 
 Die Tabellen liegen im Schema `tama`, das von außen nicht erreichbar ist. Das Spiel ruft nur die Funktionen `tama_…` auf. Jeder Spieler hat einen geheimen Schlüssel auf seinem Gerät, in der Datenbank liegt davon nur ein Fingerabdruck. So kann niemand fremde Einträge ändern. Weil das Spiel im Browser läuft, lässt sich Schummeln bei den Punkten nicht ganz verhindern, unmögliche Werte werden aber abgelehnt.
 
-Einen freien Chat gibt es absichtlich nicht, nur fertige Grüße.
+**Chat:** Er geht nur zwischen bestätigten Freunden und nur, wenn beide ihn eingeschaltet haben. Die Datenbank hält Beschimpfungen, Links, E-Mail-Adressen und lange Nummern zurück und löscht Nachrichten nach 14 Tagen. Ein Wortfilter fängt nicht alles ab. Deshalb gibt es „Melden“, und Meldungen landen im Owner-Menü.
+
+### Owner
+
+Owner haben eine Krone und in den Einstellungen ein Owner-Menü: Meldungen ansehen, Spieler im Chat stummschalten oder vom Online-Spiel sperren, unpassende Namen ändern, Leckerli verschenken und eine Nachricht an alle schicken. Spielstände löschen kann es nicht. Die Rolle steht nur in der Datenbank und lässt sich im Spiel nicht vergeben. Im SQL Editor:
+
+```sql
+update tama.players set role = 'owner' where name_key = tama.name_key('Benutzername');
+-- wieder wegnehmen
+update tama.players set role = '' where name_key = tama.name_key('Benutzername');
+```
 
 ### Aufräumen
 
 Im SQL Editor:
 
 ```sql
--- gemeldete Spieler ansehen
-select name, count(*) from tama.reports group by name order by 2 desc;
 -- einen Spieler mit allen Einträgen löschen
 delete from tama.players where name = 'Name';
 -- ein Wort in Benutzernamen verbieten (klein geschrieben)
 insert into tama.words values ('wort');
+-- ein Wort im Chat verbieten (gilt ab Wortanfang)
+insert into tama.rude values ('wort');
 ```
 
 ## Sprachen
