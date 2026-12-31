@@ -2,6 +2,19 @@
 
 Alle wichtigen Änderungen an [Tamasnoopy](https://chemistry7197.github.io/Tamasnoopy/), die neueste Version zuerst. Im Spiel stehen sie in den Einstellungen unter „Was ist neu?“.
 
+## 7.0: Party für alle
+
+01.01.2027
+
+### Neu
+
+- Events für alle: Feuerwerk, Leckerli-Regen, Disco, besonderes Wetter, Riesenhunde, halbe Preise und mehr. Was gerade läuft, steht oben links
+- Fünf goldene Knochen suchen, wenn das Event dazu läuft
+- Umfragen, Verlosungen, Countdowns und Treffen an einem Urlaubsort
+- Geschenkcodes, einlösen kannst du sie in den Einstellungen
+- Titel wie „Star der Woche“, die der Owner vergibt
+- Für den Owner: 39 neue Funktionen im Owner-Menü
+
 ## 6.0: Zu zweit unterwegs
 
 31.12.2026

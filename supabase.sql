@@ -380,12 +380,64 @@ insert into tama.rude values
   ('puta'), ('mierda'), ('pendejo'), ('putain'), ('salope'), ('connard'), ('encul'), ('cazzo'), ('stronz'), ('puttana'), ('vaffan'), ('caralho'), ('foda'), ('kanker'), ('hoer\M')
 on conflict do nothing;
 
+-- ==================== Version 7: Events, Umfragen, Geschenkcodes, Titel ====================
+
+alter table tama.players add column if not exists title text not null default '';       -- steht unter dem Namen, vergibt der Owner
+
+create table if not exists tama.events (         -- was gerade für alle läuft
+  id    bigint generated always as identity primary key,
+  kind  text not null,
+  x     jsonb not null default '{}'::jsonb,
+  at    timestamptz not null default now(),
+  until timestamptz not null
+);
+create index if not exists events_until on tama.events (until);
+
+create table if not exists tama.votes (          -- eine Stimme pro Spieler und Umfrage
+  event  bigint not null references tama.events(id) on delete cascade,
+  player text not null references tama.players(id) on delete cascade,
+  pick   smallint not null check (pick between 0 and 3),
+  primary key (event, player)
+);
+
+create table if not exists tama.codes (          -- Geschenkcodes
+  code  text primary key check (code ~ '^[A-Z0-9]{3,16}$'),
+  t     int not null default 0,                  -- Leckerli
+  i     text not null default '',                -- Kleidungsstück
+  m     text not null default '',                -- Nachricht dazu
+  max   int not null default 100,                -- so oft einlösbar
+  used  int not null default 0,
+  maker text not null references tama.players(id) on delete cascade,
+  at    timestamptz not null default now(),
+  until timestamptz not null
+);
+
+create table if not exists tama.code_used (
+  code   text not null references tama.codes(code) on delete cascade,
+  player text not null references tama.players(id) on delete cascade,
+  primary key (code, player)
+);
+
+alter table tama.events    enable row level security;
+alter table tama.votes     enable row level security;
+alter table tama.codes     enable row level security;
+alter table tama.code_used enable row level security;
+revoke all on all tables in schema tama from public, anon, authenticated;
+
+-- Laufende Events, bei Umfragen mit Stimmen und der eigenen Wahl
+create or replace function tama.events_for(p_id text) returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', e.id, 'k', e.kind, 'x', e.x, 'left', ceil(extract(epoch from e.until - now()))::int)
+    || case when e.kind = 'poll' then jsonb_build_object('my', (select v.pick from tama.votes v where v.event = e.id and v.player = p_id),
+      'v', (select jsonb_agg((select count(*) from tama.votes v where v.event = e.id and v.pick = g) order by g) from generate_series(0, 3) g)) else '{}'::jsonb end order by e.id), '[]'::jsonb)
+  from tama.events e where e.until > now()
+$$;
+
 create or replace function tama.is_locked(p_id text) returns boolean language sql stable security definer set search_path = '' as
 $$ select exists (select 1 from tama.players where id = p_id and lock_until > now()) $$;
 
 -- Was andere von einem Spieler sehen
 create or replace function tama.card(p tama.players) returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 'l', p.level, 'g', p.golds, 'r', p.role,
+  select jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 'l', p.level, 'g', p.golds, 'r', p.role, 'ti', p.title,
     'ago', floor(extract(epoch from now() - p.seen))::int,
     'look', jsonb_build_object('hair', p.home -> 'hair', 'wear', p.home -> 'wear', 'age', p.home -> 'age'))
 $$;
@@ -402,7 +454,7 @@ create or replace function tama.state(p_id text) returns jsonb language sql stab
     from tama.friends f where f.a = p_id or f.b = p_id
   )
   select jsonb_build_object(
-    'ok', true, 'code', me.code, 'name', me.name, 'week', tama.week(), 'role', me.role, 'chat', me.chat,
+    'ok', true, 'code', me.code, 'name', me.name, 'week', tama.week(), 'role', me.role, 'chat', me.chat, 'title', me.title, 'events', tama.events_for(p_id),
     'locked', greatest(0, coalesce(ceil(extract(epoch from me.lock_until - now())), 0))::bigint,
     'friends', coalesce((select jsonb_agg(tama.card(p) || jsonb_build_object('chat', p.chat,
         'new', (select count(*) from tama.chat c where c.dest = p_id and c.src = p.id and not c.seen),
@@ -428,6 +480,8 @@ begin
   delete from tama.chat where at < now() - interval '14 days';
   delete from tama.duels where at < now() - interval '21 days' or (win is not null and at < now() - interval '8 days') or (b is null and at < now() - interval '3 days');
   delete from tama.spots where at < now() - interval '1 hour';
+  delete from tama.events where until < now() - interval '14 days';
+  delete from tama.codes where until < now() - interval '30 days';
 end $$;
 
 -- Anmelden, Aussehen melden, Neuigkeiten holen
@@ -476,7 +530,7 @@ declare wk int := case when p_scope = 'woche' then tama.week() else 0 end; r jso
 begin
   if not tama.knows(p_id, p_key) then return '{"error":"key"}'; end if;
   select coalesce(jsonb_agg(t.x order by t.best desc, t.at), '[]'::jsonb) into r from (
-    select s.best, s.at, jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 's', s.best, 'r', p.role,
+    select s.best, s.at, jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 's', s.best, 'r', p.role, 'ti', p.title,
       'look', jsonb_build_object('hair', p.home -> 'hair', 'wear', p.home -> 'wear')) as x
     from tama.scores s join tama.players p on p.id = s.player
     where s.game = p_game and s.week = wk and (p.id = p_id or (p.listed and coalesce(p.lock_until, 'epoch') < now())) and not tama.is_blocked(p_id, p.id)
@@ -691,15 +745,48 @@ begin
   if tama.is_locked(p_id) then return '{"error":"locked"}'; end if;
   if p_spot !~ '^[a-z]{2,16}$' or coalesce(p_act, '') !~ '^[a-z]{0,12}$' then return '{"error":"bad"}'; end if;
   if not tama.allow(p_id, 'hier', 2400, 3600) then return '{"error":"slow"}'; end if;
-  insert into tama.spots (player, spot, x, act, at) values (p_id, p_spot, least(20000, greatest(-20000, coalesce(p_x, 0))), coalesce(p_act, ''), now())
+  if p_act = 'geist' and exists (select 1 from tama.players where id = p_id and role = 'owner') then delete from tama.spots where player = p_id;   -- der Owner darf unsichtbar sein
+  else insert into tama.spots (player, spot, x, act, at) values (p_id, p_spot, least(20000, greatest(-20000, coalesce(p_x, 0))), coalesce(p_act, ''), now())
     on conflict (player) do update set spot = excluded.spot, x = excluded.x, act = excluded.act, at = excluded.at;
+  end if;
   select coalesce(jsonb_agg(t.j), '[]'::jsonb) into r from (
     select tama.card(p) || jsonb_build_object('x', s.x, 'act', s.act, 'pal', tama.are_friends(p_id, p.id)) as j
     from tama.spots s join tama.players p on p.id = s.player
     where s.spot = p_spot and s.player <> p_id and s.at > now() - interval '14 seconds' and not tama.is_blocked(p_id, p.id) and coalesce(p.lock_until, 'epoch') < now()
       and (p.listed or tama.are_friends(p_id, p.id))
     order by tama.are_friends(p_id, p.id) desc, s.at desc limit 12) t;
-  return jsonb_build_object('ok', true, 'list', r);
+  return jsonb_build_object('ok', true, 'list', r, 'ev', (select coalesce(max(id), 0) from tama.events where until > now()));
+end $$;
+
+-- ---------- Umfragen und Geschenkcodes ----------
+
+create or replace function public.tama_vote(p_id text, p_key text, p_event bigint, p_pick int) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare e tama.events;
+begin
+  if not tama.knows(p_id, p_key) then return '{"error":"key"}'; end if;
+  if tama.is_locked(p_id) then return '{"error":"locked"}'; end if;
+  if not tama.allow(p_id, 'stimme', 60, 3600) then return '{"error":"slow"}'; end if;
+  select * into e from tama.events where id = p_event and kind = 'poll' and until > now();
+  if e.id is null then return '{"error":"over"}'; end if;
+  if p_pick is null or p_pick < 0 or p_pick >= jsonb_array_length(e.x -> 'a') then return '{"error":"bad"}'; end if;
+  insert into tama.votes (event, player, pick) values (p_event, p_id, p_pick) on conflict (event, player) do update set pick = excluded.pick;
+  return jsonb_build_object('ok', true, 'events', tama.events_for(p_id));
+end $$;
+
+-- Das Geschenk kommt als Post, so geht es auch bei schlechter Verbindung nicht verloren
+create or replace function public.tama_code(p_id text, p_key text, p_code text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare c tama.codes; k text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  if not tama.knows(p_id, p_key) then return '{"error":"key"}'; end if;
+  if tama.is_locked(p_id) then return '{"error":"locked"}'; end if;
+  if not tama.allow(p_id, 'code', 20, 3600) then return '{"error":"slow"}'; end if;
+  select * into c from tama.codes where code = k and until > now() for update;
+  if c.code is null then return '{"error":"code"}'; end if;
+  if exists (select 1 from tama.code_used where code = k and player = p_id) then return '{"error":"code_used"}'; end if;
+  if c.used >= c.max then return '{"error":"code_gone"}'; end if;
+  insert into tama.code_used (code, player) values (k, p_id); update tama.codes set used = used + 1 where code = k;
+  insert into tama.post (dest, src, kind, data) values (p_id, c.maker, 'owner', jsonb_build_object('t', c.t, 'm', c.m, 'i', c.i, 'c', k));
+  return '{"ok":true}';
 end $$;
 
 -- ---------- Owner ----------
@@ -710,7 +797,7 @@ create or replace function tama.owner_card(p tama.players) returns jsonb languag
 $$;
 
 create or replace function public.tama_owner(p_id text, p_key text, p_do text, p_who text default null, p_x jsonb default '{}'::jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare t tama.players; h int; bad text; v text; n int;
+declare t tama.players; h int; bad text; v text; n int; w text; ends timestamptz; x jsonb;
 begin
   if not tama.knows(p_id, p_key) then return '{"error":"key"}'; end if;
   if not exists (select 1 from tama.players where id = p_id and role = 'owner') then return '{"error":"owner"}'; end if;
@@ -723,17 +810,57 @@ begin
     v := tama.name_key(coalesce(p_x ->> 'q', ''));
     return jsonb_build_object('ok', true, 'list', coalesce((select jsonb_agg(tama.owner_card(p) order by p.seen desc) from (select * from tama.players q where v = '' or strpos(q.name_key, v) > 0 or q.code = upper(v) order by q.seen desc limit 30) p), '[]'::jsonb));
   end if;
+  if p_do = 'stats' then
+    return jsonb_build_object('ok', true, 'all', (select count(*) from tama.players), 'now', (select count(*) from tama.players where seen > now() - interval '3 minutes'),
+      'day', (select count(*) from tama.players where seen > now() - interval '1 day'), 'week', (select count(*) from tama.players where seen > now() - interval '7 days'),
+      'pals', (select count(*) from tama.friends where ok), 'duels', (select count(*) from tama.duels where win is null and b is not null), 'chat', (select count(*) from tama.chat where at > now() - interval '1 day'),
+      'new', (select jsonb_agg((select count(*) from tama.players p where (p.created at time zone 'Europe/Berlin')::date = (now() at time zone 'Europe/Berlin')::date - g) order by g desc) from generate_series(0, 13) g),
+      'games', coalesce((select jsonb_agg(jsonb_build_object('g', q.game, 'n', q.n) order by q.n desc, q.game) from (select game, count(*) n from tama.scores where week = 0 and game <> 'gesamt' group by game order by count(*) desc, game limit 5) q), '[]'::jsonb),
+      'here', coalesce((select jsonb_agg(tama.owner_card(p) || jsonb_build_object('spot', (select s.spot from tama.spots s where s.player = p.id and s.at > now() - interval '25 seconds')) order by p.seen desc) from (select * from tama.players where seen > now() - interval '3 minutes' order by seen desc limit 30) p), '[]'::jsonb));
+  end if;
+  if p_do = 'log' then
+    return jsonb_build_object('ok', true, 'list', coalesce((select jsonb_agg(jsonb_build_object('w', l.what, 'x', l.x, 'n', (select name from tama.players where id = l.whom), 'ago', floor(extract(epoch from now() - l.at))::int) order by l.id desc) from (select * from tama.owner_log order by id desc limit 40) l), '[]'::jsonb));
+  end if;
+  if p_do = 'codes' then
+    return jsonb_build_object('ok', true, 'list', coalesce((select jsonb_agg(jsonb_build_object('c', c.code, 't', c.t, 'i', c.i, 'max', c.max, 'used', c.used, 'left', ceil(extract(epoch from c.until - now()))::int) order by c.at desc) from tama.codes c where c.until > now()), '[]'::jsonb));
+  end if;
   if p_do = 'done' then update tama.reports set done = true where id = (p_x ->> 'id')::bigint; return '{"ok":true}'; end if;
   if not tama.allow(p_id, 'owner', 300, 3600) then return '{"error":"slow"}'; end if;
   if p_who is not null then select * into t from tama.players where id = p_who; if t.id is null then return '{"error":"nobody"}'; end if; end if;
-  if p_do = 'gift' then
+  if p_do in ('gift', 'code', 'draw') then
     n := least(1000, greatest(0, coalesce((p_x ->> 't')::int, 0))); v := left(btrim(regexp_replace(coalesce(p_x ->> 'm', ''), '[[:cntrl:]<>]', ' ', 'g')), 200);
-    if n = 0 and v = '' then return '{"error":"bad"}'; end if;
-    insert into tama.post (dest, src, kind, data) select id, p_id, 'owner', jsonb_build_object('t', n, 'm', v) from tama.players where p_who is null or id = p_who;
+    w := coalesce(p_x ->> 'i', ''); if w !~ '^[a-z]{0,16}$' then return '{"error":"bad"}'; end if;
+  end if;
+  if p_do in ('event', 'code') then ends := now() + make_interval(secs => least(2592000, greatest(20, coalesce((p_x ->> 's')::int, 3600)))); end if;
+  if p_do = 'gift' then
+    if n = 0 and v = '' and w = '' then return '{"error":"bad"}'; end if;
+    insert into tama.post (dest, src, kind, data) select id, p_id, 'owner', jsonb_strip_nulls(jsonb_build_object('t', n, 'm', v, 'i', nullif(w, ''))) from tama.players where p_who is null or id = p_who;
+  elsif p_do = 'event' then                      -- startet etwas für alle. Von jeder Sorte läuft nur eins, außer bei Shows, Ansagen, Umfragen und Countdowns.
+    v := coalesce(p_x ->> 'k', ''); x := regexp_replace(coalesce(p_x -> 'x', '{}'::jsonb)::text, '[<>]', '', 'g')::jsonb;
+    if v !~ '^[a-z0-9]{2,12}$' or jsonb_typeof(x) <> 'object' or length(x::text) > 1500 then return '{"error":"bad"}'; end if;
+    if v = 'poll' and (jsonb_typeof(x -> 'a') is distinct from 'array' or jsonb_array_length(x -> 'a') not between 2 and 4) then return '{"error":"bad"}'; end if;
+    if v not in ('show', 'say', 'poll', 'count', 'win') then update tama.events set until = now() where kind = v and until > now(); end if;
+    if (select count(*) from tama.events where until > now()) >= 20 then return '{"error":"many"}'; end if;
+    insert into tama.events (kind, x, until) values (v, x, ends);
+  elsif p_do = 'stop' then update tama.events set until = now() where until > now() and (p_x ->> 'id' is null or id = (p_x ->> 'id')::bigint);
+  elsif p_do = 'code' then
+    v := upper(regexp_replace(coalesce(p_x ->> 'c', ''), '[^A-Za-z0-9]', '', 'g')); if v !~ '^[A-Z0-9]{3,16}$' or (n = 0 and w = '') then return '{"error":"bad"}'; end if;
+    if exists (select 1 from tama.codes where code = v) then return '{"error":"code_there"}'; end if;
+    insert into tama.codes (code, t, i, m, max, maker, until) values (v, n, w, left(btrim(regexp_replace(coalesce(p_x ->> 'm', ''), '[[:cntrl:]<>]', ' ', 'g')), 200), least(100000, greatest(1, coalesce((p_x ->> 'n')::int, 100))), p_id, ends);
+  elsif p_do = 'code_off' then update tama.codes set until = now() where code = p_x ->> 'c' and until > now();
+  elsif p_do = 'draw' then                       -- Verlosung unter allen, die diese Woche da waren
+    if n = 0 and w = '' then return '{"error":"bad"}'; end if;
+    select * into t from tama.players where role <> 'owner' and listed and coalesce(lock_until, 'epoch') < now() and seen > now() - interval '7 days' order by random() limit 1;
+    if t.id is null then return '{"error":"nobody"}'; end if; p_who := t.id;
+    insert into tama.post (dest, src, kind, data) values (t.id, p_id, 'owner', jsonb_strip_nulls(jsonb_build_object('t', n, 'm', '', 'i', nullif(w, ''), 'win', true)));
+    insert into tama.events (kind, x, until) values ('win', jsonb_build_object('n', t.name, 't', n, 'i', w), now() + interval '1 day');
   elsif t.id is null then return '{"error":"nobody"}';
   elsif p_do = 'name' then
     v := btrim(regexp_replace(coalesce(p_x ->> 'name', ''), '\s+', ' ', 'g')); bad := tama.name_problem(p_who, v); if bad is not null then return jsonb_build_object('error', bad); end if;
     update tama.players set bad_key = case when tama.name_key(v) = name_key then bad_key else name_key end, name = v, name_key = tama.name_key(v) where id = p_who;
+  elsif p_do = 'title' then
+    v := left(btrim(regexp_replace(coalesce(p_x ->> 'ti', ''), '[[:cntrl:]<>]', '', 'g')), 16); update tama.players set title = v where id = p_who;
+    if v <> '' and p_who <> p_id then insert into tama.post (dest, src, kind, data) values (p_who, p_id, 'owner', jsonb_build_object('t', 0, 'm', '', 'ti', v)); end if;
   elsif p_do in ('mute', 'lock') then
     if t.role = 'owner' then return '{"error":"self"}'; end if; h := least(87600, greatest(0, coalesce((p_x ->> 'h')::int, 0)));
     if p_do = 'mute' then update tama.players set mute_until = case when h > 0 then now() + make_interval(hours => h) end where id = p_who;
