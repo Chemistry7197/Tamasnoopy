@@ -384,6 +384,8 @@ on conflict do nothing;
 
 alter table tama.players add column if not exists title text not null default '';       -- steht unter dem Namen, vergibt der Owner
 
+alter table tama.players add column if not exists perks text[] not null default '{}';     -- vom Owner verliehene Felle, Kleidung und Spuren
+
 create table if not exists tama.events (         -- was gerade für alle läuft
   id    bigint generated always as identity primary key,
   kind  text not null,
@@ -437,7 +439,7 @@ $$ select exists (select 1 from tama.players where id = p_id and lock_until > no
 
 -- Was andere von einem Spieler sehen
 create or replace function tama.card(p tama.players) returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 'l', p.level, 'g', p.golds, 'r', p.role, 'ti', p.title,
+  select jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 'l', p.level, 'g', p.golds, 'r', p.role, 'ti', p.title, 'pk', p.perks,
     'ago', floor(extract(epoch from now() - p.seen))::int,
     'look', jsonb_build_object('hair', p.home -> 'hair', 'wear', p.home -> 'wear', 'age', p.home -> 'age'))
 $$;
@@ -454,7 +456,7 @@ create or replace function tama.state(p_id text) returns jsonb language sql stab
     from tama.friends f where f.a = p_id or f.b = p_id
   )
   select jsonb_build_object(
-    'ok', true, 'code', me.code, 'name', me.name, 'week', tama.week(), 'role', me.role, 'chat', me.chat, 'title', me.title, 'events', tama.events_for(p_id),
+    'ok', true, 'code', me.code, 'name', me.name, 'week', tama.week(), 'role', me.role, 'chat', me.chat, 'title', me.title, 'perks', me.perks, 'events', tama.events_for(p_id),
     'locked', greatest(0, coalesce(ceil(extract(epoch from me.lock_until - now())), 0))::bigint,
     'friends', coalesce((select jsonb_agg(tama.card(p) || jsonb_build_object('chat', p.chat,
         'new', (select count(*) from tama.chat c where c.dest = p_id and c.src = p.id and not c.seen),
@@ -530,7 +532,7 @@ declare wk int := case when p_scope = 'woche' then tama.week() else 0 end; r jso
 begin
   if not tama.knows(p_id, p_key) then return '{"error":"key"}'; end if;
   select coalesce(jsonb_agg(t.x order by t.best desc, t.at), '[]'::jsonb) into r from (
-    select s.best, s.at, jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 's', s.best, 'r', p.role, 'ti', p.title,
+    select s.best, s.at, jsonb_build_object('id', p.id, 'n', p.name, 'd', p.dog, 's', s.best, 'r', p.role, 'ti', p.title, 'pk', p.perks,
       'look', jsonb_build_object('hair', p.home -> 'hair', 'wear', p.home -> 'wear')) as x
     from tama.scores s join tama.players p on p.id = s.player
     where s.game = p_game and s.week = wk and (p.id = p_id or (p.listed and coalesce(p.lock_until, 'epoch') < now())) and not tama.is_blocked(p_id, p.id)
@@ -861,6 +863,13 @@ begin
   elsif p_do = 'title' then
     v := left(btrim(regexp_replace(coalesce(p_x ->> 'ti', ''), '[[:cntrl:]<>]', '', 'g')), 16); update tama.players set title = v where id = p_who;
     if v <> '' and p_who <> p_id then insert into tama.post (dest, src, kind, data) values (p_who, p_id, 'owner', jsonb_build_object('t', 0, 'm', '', 'ti', v)); end if;
+  elsif p_do = 'grant' then                      -- Owner-Sachen verleihen oder wegnehmen
+    v := coalesce(p_x ->> 'g', ''); if v !~ '^[a-z]{2,16}$' then return '{"error":"bad"}'; end if;
+    if coalesce((p_x ->> 'on')::boolean, false) then
+      if not v = any(t.perks) and cardinality(t.perks) >= 20 then return '{"error":"many"}'; end if;
+      if not v = any(t.perks) and p_who <> p_id then insert into tama.post (dest, src, kind, data) values (p_who, p_id, 'owner', jsonb_build_object('t', 0, 'm', '', 'g', v)); end if;
+      update tama.players set perks = array_append(array_remove(perks, v), v) where id = p_who;
+    else update tama.players set perks = array_remove(perks, v) where id = p_who; end if;
   elsif p_do in ('mute', 'lock') then
     if t.role = 'owner' then return '{"error":"self"}'; end if; h := least(87600, greatest(0, coalesce((p_x ->> 'h')::int, 0)));
     if p_do = 'mute' then update tama.players set mute_until = case when h > 0 then now() + make_interval(hours => h) end where id = p_who;

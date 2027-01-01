@@ -2,6 +2,20 @@
 
 Alle wichtigen Änderungen an [Tamasnoopy](https://chemistry7197.github.io/Tamasnoopy/), die neueste Version zuerst. Im Spiel stehen sie in den Einstellungen unter „Was ist neu?“.
 
+## 7.1: Titel mit Vorteilen
+
+01.01.2027
+
+### Neu
+
+- Glücksrad im Spielzimmer: jeden Tag eine Drehung gratis, acht Felder mit gleicher Chance
+- Jeder Titel bringt eigene Vorteile, zum Beispiel extra Leckerli, günstige Tickets, besondere Felle oder mehr Drehungen
+- Der Owner kann seine Felle, Kleidung und Spuren verleihen
+
+### Geändert
+
+- Das Leaderboard öffnest du jetzt mit dem Pokal rechts
+
 ## 7.0: Party für alle
 
 01.01.2027

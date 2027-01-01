@@ -1,5 +1,5 @@
 /* Macht das Spiel offline spielbar. Mit Internet kommt immer die neueste Version. */
-const CACHE = "tamasnoopy-70";
+const CACHE = "tamasnoopy-71";
 const FILES = ["./", "online.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "mochiy-pop-one.woff2", "rounded-500.woff2", "rounded-800.woff2"];
 
 /* Fehlt eine Datei, läuft der Rest trotzdem offline */

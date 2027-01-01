@@ -9,7 +9,8 @@ Ein kleiner weißer Hund und sein Dino, die im Browser wohnen: https://chemistry
 - **Zu zweit:** Vier gewinnt, Fünf in einer Reihe, Wendeknochen, Zaunkönig, Näpfe leeren, Paare-Duell und Rekordjagd, immer gegen echte Spieler
 - **Reisen:** zehn Ziele, sieben Verkehrsmittel, Freunde mitnehmen und sich am Ziel treffen, Stempel und Andenken sammeln
 - **37 Spiele** mit Medaillen, Spiel des Tages und Leaderboard (für immer, diese Woche, nur Freunde)
-- **Events** für alle: Feuerwerk, Leckerli-Regen, Disco, besonderes Wetter, goldene Knochen, Umfragen, Verlosungen, Countdowns, dazu Geschenkcodes und Titel
+- **Events** für alle: Feuerwerk, Leckerli-Regen, Disco, besonderes Wetter, goldene Knochen, Umfragen, Verlosungen, Countdowns, dazu Geschenkcodes und Titel mit eigenen Vorteilen
+- **Glücksrad** im Spielzimmer mit einer Gratis-Drehung am Tag, Drehungen kann man nicht kaufen
 - **Gassi** im Garten, am Strand, im Zauberwald und im Weltraum
 - **Friseur** mit fertigen Frisuren oder frei selbst geschnitten, **zwölf Gerichte**, Kleidung, Garten mit fünf Tieren zum Spielen, Labor, Tricks, Nachsprechen, Tanzen
 - **Elf Sprachen:** Deutsch, Polnisch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Ukrainisch und Russisch
@@ -44,7 +45,7 @@ Owner haben eine Krone und ein Owner-Menü (Kronen-Knopf rechts oder in den Eins
 
 - **Spaß**, gilt nur für das eigene Spiel: Shows, eigene Felle und Kleidung, Größe, Fliegen, Spur, Doppelgänger, Wetter, Uhrzeit, Disco, Zaubertränke, unendlich Leckerli, Blitzreise und mehr
 - **Events**, für alle Spieler: Shows, Belohnungen, Wetter, Riesenhunde, Spiel des Tages, Ansagen und Treffen, Umfragen, Countdown, Verlosung, Geschenkcodes, Post
-- **Spieler**: Titel verleihen, beschenken, im Chat stummschalten, vom Online-Spiel sperren, unpassende Namen ändern
+- **Spieler**: Titel verleihen, Owner-Felle, Kleidung und Spuren verleihen, beschenken, im Chat stummschalten, vom Online-Spiel sperren, unpassende Namen ändern
 - **Zentrale**: Zahlen, wer gerade online ist, beliebte Spiele, Meldungen und ein Protokoll
 
 Private Chats kann der Owner nicht lesen, nur die letzten Nachrichten zu einer Meldung. Spielstände löschen kann er nicht. Alles, was andere betrifft, prüft die Datenbank. 
